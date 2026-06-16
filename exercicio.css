@@ -1,0 +1,140 @@
+#controles ul {
+  list-style-type: none;
+  padding: 0;
+  transform: translateX(-80%);
+}
+
+#controles ul:hover {
+  transform: translateX(0);
+}
+
+/* Exercício 1: Criar uma transição para quando o mouse estiver em cima dos
+  * botões play/stop (para que o elemento se revele lentamente)
+  */
+#controles ul {
+  transition: transform 1s ease-out;
+}
+
+/*
+ * Exercício 2: Você deve implementar uma metáfora visual para cada um dos 4
+ * estados dos animais. Algumas *sugestões*:
+ *   - com-fome: animal piscando (opacidade variando)
+ *   - satisfeito: uma borda verde no animal e o animal fica girando de alegria
+ *   - foi-incomodado: animal fica pulsando (grande/pequeno) e com uma borda
+ *   - atacando: animal dá um salto e cresce, com uma borda vermelha
+ *
+ * O tempo que um animal fica em cada situação é:
+ *   - com-fome: pelo menos 4 segundos
+ *   - satisfeito: 1 segundo
+ *   - foi-incomodado: 1 segundo
+ *   - atacando: 1 segundo
+ */
+.com-fome {
+  animation: piscando 4s linear infinite alternate;
+}
+
+@keyframes piscando {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.satisfeito {
+  animation: girando 1s ease-in-out 0s infinite alternate;
+  border: 10px solid green;
+}
+
+@keyframes girando {
+  from {
+    rotate: 0deg;
+  }
+
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes incomodou{
+    from{
+      scale: 1.1;
+    }
+    to{
+      scale: 1;
+    }
+}
+
+@keyframes mexendo {
+    from{
+      rotate: 0deg;
+    }
+    to{
+      rotate: 10deg;
+    }
+}
+
+.foi-incomodado {
+  animation: incomodou 1s ease-in-out 0s alternate infinite,
+  mexendo 1s ease-in-out 0s alternate infinite,
+  mexendo 1s ease-in-out 0s alternate-reverse infinite;
+}
+
+@keyframes crescendo {
+  from {
+    scale: 1;
+  }
+
+  to {
+    scale: 1.5;    
+  }
+}
+
+@keyframes diminuindo {
+  from {
+    scale: 1.5;
+  }
+
+  to {
+    scale: 1;    
+  }
+}
+
+@keyframes pulando {
+  from {
+    transform: translateY(0px);
+  }
+
+  to {
+        transform: translateY(-40px) ;
+  
+  }
+}
+
+@keyframes descendo {
+  from {
+    transform: translateY(-40px);
+  }
+
+  to {
+        transform: translateY(0) ;
+  
+  }
+}
+.atacando {
+  animation: crescendo 1s ease-in-out 0s infinite alternate,
+  diminuindo 1s ease-in-out 1s infinite alternate,
+    pulando 1s linear alternate infinite,
+    descendo 1s linear alternate infinite;
+  border: 10px solid red;
+  position: relative;
+}
+
+
+/* Desafio 2: para efeito 3D, precisa
+ * configurar o perspective do pai do .animal 
+ *
+ */
+.container-animal {}
